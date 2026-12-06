@@ -14,6 +14,9 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
   queued.
 
 ### Fixed
+- **Closing the tracker window no longer strands it.** Clicking the Dock icon brings it back (or
+  un-minimizes it). Reopening it no longer offers to "resume your last run" mid-run, which could roll
+  the board back to the last autosave, and the autosave keeps running while the window is closed.
 - **Switching quest mid-run no longer strands marks.** Marks left on screens that have no spot in the
   new quest are flagged with a red "!" and can be cleared from their right-click menu, and the switch
   dialog offers to clear them. A stranded dungeon no longer counts as found.

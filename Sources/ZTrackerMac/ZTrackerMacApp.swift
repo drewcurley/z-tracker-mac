@@ -4,6 +4,8 @@ import TrackerCore
 
 /// The id of the single main tracker window (T-097).
 let MainWindowID = "z-main"
+/// The main window's title — also how AppKit-side code finds it (T-257).
+let MainWindowTitle = "Z-Tracker"
 
 /// The id of the detachable "Progress" HUD window (T-035.10).
 let ProgressHUDWindowID = "z-progress-hud"
@@ -68,10 +70,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Returns `true` if it's OK to quit; set by `ContentView` (T-109). The default
     /// allows quitting until the app has wired in the timer/options.
     @MainActor static var confirmQuit: () -> Bool = { true }
+    /// Opens the main tracker window; installed by `ContentView` (T-257). Closing that window
+    /// doesn't quit the app, so the Dock icon must be able to bring it back.
+    @MainActor static var openMainWindow: () -> Void = {}
+    /// The ~60 s autosave of the live run, installed by `ContentView` (T-257). Run from here,
+    /// not from the window, so it keeps going while the main window is closed.
+    @MainActor static var autosave: () -> Void = {}
+    private var autosaveTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+        let timer = Timer(timeInterval: 60, repeats: true) { _ in
+            MainActor.assumeIsolated { AppDelegate.autosave() }
+        }
+        RunLoop.main.add(timer, forMode: .common)   // keep ticking while a menu is open
+        autosaveTimer = timer
+    }
+
+    /// Dock-icon click (T-257): bring the main window back if it was closed or minimized.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        let main = NSApp.windows.first { $0.title == MainWindowTitle && ($0.isVisible || $0.isMiniaturized) }
+        switch Self.reopenAction(mainOpen: main != nil, mainMiniaturized: main?.isMiniaturized == true) {
+        case .none: break
+        case .deminiaturize: main?.deminiaturize(nil)
+        case .open: Self.openMainWindow()
+        }
+        return true
+    }
+
+    enum ReopenAction: Equatable { case none, deminiaturize, open }
+
+    /// What a Dock click should do to the main window (T-257): open it if it's closed, restore
+    /// it if it's minimized, otherwise nothing. Pure.
+    static func reopenAction(mainOpen: Bool, mainMiniaturized: Bool) -> ReopenAction {
+        guard mainOpen else { return .open }
+        return mainMiniaturized ? .deminiaturize : .none
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
@@ -129,7 +163,7 @@ struct ZTrackerMacApp: App {
         // window (T-097). `WindowGroup` would let macOS spawn multiple full
         // trackers as tabs / new windows (⌘N), which only share the game state and
         // drift on view-local state; that was an unintended default, not a feature.
-        Window("Z-Tracker", id: MainWindowID) {
+        Window(MainWindowTitle, id: MainWindowID) {
             ContentView(model: model, options: options, breakout: breakout, timer: timer, reminders: reminders, overlays: overlays, hotkeys: hotkeys, voiceConfig: voiceConfig, focus: focus, onResetApp: resetApp, updater: updater)
         }
         .commands {
