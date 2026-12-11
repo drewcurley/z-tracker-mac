@@ -131,7 +131,9 @@ fi
 # that notarization requires. Any other identity (the default self-signed dev cert)
 # signs without the hardened runtime, which is what local dev + TCC want.
 SIGN_ID="${ZTRACKER_SIGN_ID:-ZTracker Dev}"
-if security find-identity -p codesigning 2>/dev/null | grep -qF "$SIGN_ID"; then
+# (Capture, then grep: under pipefail, `cmd | grep -q` fails with SIGPIPE (141) when grep exits on
+# the first match while cmd is still writing.)
+if grep -qF "$SIGN_ID" <<< "$(security find-identity -p codesigning 2>/dev/null)"; then
     ACTUAL_ID="$SIGN_ID"
 elif [[ -n "${ZTRACKER_SIGN_ID:-}" ]]; then
     # A release identity was explicitly requested — never silently ship an ad-hoc build (T-242).
@@ -162,7 +164,7 @@ if [[ "$ACTUAL_ID" == Developer\ ID\ Application* ]]; then
     # Verify before anything is packaged: a valid, strict, deep signature with the hardened
     # runtime that notarization requires (T-242).
     codesign --verify --deep --strict "$APP" || { echo "==> ERROR: signature verification failed" >&2; exit 1; }
-    codesign -d --verbose=2 "$APP" 2>&1 | grep -q "flags=.*runtime" \
+    grep -q "flags=.*runtime" <<< "$(codesign -d --verbose=2 "$APP" 2>&1)" \
         || { echo "==> ERROR: hardened runtime flag missing" >&2; exit 1; }
 else
     echo "==> code signing as '$ACTUAL_ID'"
