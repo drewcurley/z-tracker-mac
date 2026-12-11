@@ -135,6 +135,10 @@ enum GameSave {
     // MARK: Autosave / last session (resume)
     /// Best-effort autosave to `last-session.json`; failures are swallowed (it's a
     /// backstop, not a user action).
+    /// Whether the periodic autosave should write: a run is in progress and not finished. Pure.
+    static func shouldAutosave(_ model: TrackerModel) -> Bool {
+        model.quest != nil && !model.playerProgress.hasRescuedZelda
+    }
     static func autosave(model: TrackerModel, timer: TrackerTimer) {
         try? write(makeFile(model: model, timer: timer), to: lastSessionURL)
     }

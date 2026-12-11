@@ -21,6 +21,9 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
   queued.
 
 ### Fixed
+- **Closing the tracker window no longer strands it.** Clicking the Dock icon brings it back (or
+  un-minimizes it). Reopening it no longer offers to "resume your last run" mid-run, which could roll
+  the board back to the last autosave, and the autosave keeps running while the window is closed.
 - **Dungeon room pickers no longer use the system popover** that could crash the app on recent macOS
   betas; they open in a lightweight panel instead (Esc or a click outside closes it).
 - **Switching quest mid-run no longer strands marks.** Marks left on screens that have no spot in the

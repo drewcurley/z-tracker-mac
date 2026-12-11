@@ -30,15 +30,10 @@ struct ContentView: View {
     /// Live FPS readout monitor (dev diagnostic) — only sampled while the readout
     /// is on screen (i.e. when `options.showFPS` is on).
     @State private var fpsMonitor = FPSMonitor()
-    /// Guards the one-time startup "resume your last run?" prompt (T-165).
-    @State private var resumeChecked = false
-    /// The autosaved unfinished session offered on launch; drives the resume dialog.
-    @State private var pendingResume: GameSave.SaveFile?
-    /// Why the last session couldn't be offered (unreadable / crashed on resume) — it was
-    /// moved aside, not deleted (T-238/T-241). Shown once as an alert.
-    @State private var resumeProblem: String?
-    /// Drives the ~60s autosave of the last session (T-165).
-    private let autosaveTick = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+    /// The startup "resume your last run?" state (T-165). App-wide, not per-window: closing
+    /// and reopening this window must not re-run the check mid-run (T-257).
+    private var launchResume = LaunchResume.shared
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Group {
@@ -93,29 +88,23 @@ struct ContentView: View {
         // Gate app termination (T-109/T-165). `Reset App` *replaces* the model instance while
         // this ContentView lives on, so the gate is re-installed whenever the model changes —
         // otherwise quitting after a reset would save (or clear) the discarded run (T-238).
-        .onAppear { installQuitGate() }
-        .onChange(of: ObjectIdentifier(model)) { _, _ in installQuitGate() }
-        .onAppear {
-            // One-time startup resume check; the overlay below presents it.
-            guard !resumeChecked else { return }
-            resumeChecked = true
-            switch GameSave.checkLastSession() {
-            case .none: break
-            case .offer(let file): pendingResume = file
-            case .problem(let message): resumeProblem = message
-            }
-        }
+        .onAppear { installQuitGate(); installAutosave() }
+        .onChange(of: ObjectIdentifier(model)) { _, _ in installQuitGate(); installAutosave() }
+        // The Dock icon reopens this window after it's closed (T-257).
+        .onAppear { AppDelegate.openMainWindow = { [openWindow] in openWindow(id: MainWindowID) } }
+        // The startup resume check, once per launch (T-257); the overlay below presents it.
+        .onAppear { launchResume.checkOnce() }
         .alert("Couldn't resume your last run",
-               isPresented: Binding(get: { resumeProblem != nil }, set: { if !$0 { resumeProblem = nil } })) {
-            Button("OK", role: .cancel) { resumeProblem = nil }
+               isPresented: Binding(get: { launchResume.problem != nil }, set: { if !$0 { launchResume.problem = nil } })) {
+            Button("OK", role: .cancel) { launchResume.problem = nil }
         } message: {
-            Text(resumeProblem ?? "")
+            Text(launchResume.problem ?? "")
         }
         // Startup "resume your last run?" — a custom overlay (not a confirmationDialog)
         // so it can show a live countdown and auto-resume after 5s (T-192). Any button,
         // or hovering the card, cancels the countdown.
         .overlay {
-            if let file = pendingResume {
+            if let file = launchResume.pending {
                 ResumeSessionPrompt(
                     savedAt: file.savedAt,
                     // An old session waits for an explicit choice rather than restarting its
@@ -126,26 +115,30 @@ struct ContentView: View {
                         // crashes, the next launch sees the flag and won't auto-resume it again.
                         GameSave.beginResumeGuard()
                         GameSave.apply(file, to: model, timer: timer, options: options)
-                        pendingResume = nil
+                        launchResume.pending = nil
                         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { GameSave.endResumeGuard() }
                     },
                     onDiscard: {
                         GameSave.clearLastSession()
-                        pendingResume = nil
+                        launchResume.pending = nil
                     },
-                    onCancel: { pendingResume = nil }
+                    onCancel: { launchResume.pending = nil }
                 )
-            }
-        }
-        // ~60s autosave of the last session while a run is active and unfinished.
-        .onReceive(autosaveTick) { _ in
-            if model.quest != nil, !model.playerProgress.hasRescuedZelda {
-                GameSave.autosave(model: model, timer: timer)
             }
         }
         // Remember where the user puts the window, and restore it next launch
         // (T-046.1) — so it reopens on the same display/spot every time.
         .persistWindowFrame("ZTrackerMainWindow")
+    }
+
+    /// The ~60 s autosave of the live run while it's active and unfinished (T-165), driven by
+    /// the app delegate so it continues while this window is closed (T-257). Re-installed on
+    /// every model replacement, like the quit gate.
+    private func installAutosave() {
+        let model = model, timer = timer
+        AppDelegate.autosave = {
+            if GameSave.shouldAutosave(model) { GameSave.autosave(model: model, timer: timer) }
+        }
     }
 
     /// Quit gate (T-165): the Save / Don't Save / Cancel dialog for an unfinished run, then
