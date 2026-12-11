@@ -13,6 +13,10 @@
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
 | [T-257](./T-257.md) | Closing the main window — Dock reopens it; resume check and autosave are app-wide | frontend-engineer | — | fix/main-window-reopen | — | docs/reviews/fix-main-window-reopen/final.md |
+| [T-256](./T-256.md) | Popover-crash workaround: dungeon room pickers in a panel instead of NSPopover | frontend-engineer | — | fix/popover-crash-panel | — | docs/reviews/fix-popover-crash-panel/final.md |
+| [T-255](./T-255.md) | Mouse magnifier window | frontend-engineer | — | feat/mouse-magnifier-window | — | docs/reviews/feat-mouse-magnifier-window/final.md |
+| [T-254](./T-254.md) | Overworld hover magnifier ("Show magnifier") | frontend-engineer | — | feat/overworld-magnifier | — | docs/reviews/feat-overworld-magnifier/final.md |
+| [T-253](./T-253.md) | Dungeon invert button + "Left-drag auto-inverts" | frontend-engineer | — | feat/left-drag-auto-invert | — | docs/reviews/feat-left-drag-auto-invert/final.md |
 | [T-252](./T-252.md) | Quest switch: flag and clear marks stranded on screens the new quest doesn't have | frontend-engineer | — | fix/quest-switch-stale-marks | — | docs/reviews/fix-quest-switch-stale-marks/final.md |
 | [T-251](./T-251.md) | Voice "make a note …" dictates into Notes | backend-engineer | — | feat/voice-note | — | docs/reviews/feat-voice-note/final.md |
 | [T-250](./T-250.md) | Full startup tips, a real "Disable all" reminder mute, and drop the dead spoiler-import message | frontend-engineer | — | feat/tips-and-mute | — | docs/reviews/feat-tips-and-mute/final.md |

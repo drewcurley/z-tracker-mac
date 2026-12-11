@@ -6,6 +6,13 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
 
 ## [Unreleased]
 ### Added
+- **Mouse magnifier window** (Settings ▸ "Mouse magnifier window") — a resizable window showing the
+  tracker at 3× around your mouse, for small screens.
+- **Overworld magnifier.** Hovering the overworld shows the surrounding screens magnified, with
+  every cave, bomb, burn, recorder and push spot ringed (Settings ▸ "Show magnifier").
+- **Invert button for dungeon maps.** Under the minimap, it swaps every empty room with off-the-map so
+  you can paint the map on with a left-drag. **"Left-drag auto-inverts"** (Settings) does this on your
+  first left-drag in a dungeon.
 - **"Make a note …" voice command.** Say "make a note" (or "take a note") and the rest of what you
   say is added to Notes.
 - **45 startup tips** — the Windows tracker's full tip list (Z-Tracker tips reworded for the Mac app).
@@ -17,6 +24,8 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
 - **Closing the tracker window no longer strands it.** Clicking the Dock icon brings it back (or
   un-minimizes it). Reopening it no longer offers to "resume your last run" mid-run, which could roll
   the board back to the last autosave, and the autosave keeps running while the window is closed.
+- **Dungeon room pickers no longer use the system popover** that could crash the app on recent macOS
+  betas; they open in a lightweight panel instead (Esc or a click outside closes it).
 - **Switching quest mid-run no longer strands marks.** Marks left on screens that have no spot in the
   new quest are flagged with a red "!" and can be cleared from their right-click menu, and the switch
   dialog offers to clear them. A stranded dungeon no longer counts as found.

@@ -104,8 +104,8 @@ struct SettingsPanelView: View {
             Toggle("Draw routes", isOn: Bindable(options).drawRoutes)
             Toggle("Show screen scrolls", isOn: Bindable(options).showScreenScrolls)
             Toggle("Highlight nearby", isOn: Bindable(options).highlightNearby)
-            // Back-burnered until the overworld magnifier is built (T-206): hidden, option kept.
-            // Toggle("Show magnifier", isOn: Bindable(options).showMagnifier)
+            Toggle("Show magnifier", isOn: Bindable(options).showMagnifier)
+                .help("Display a magnified view of the overworld screens around the mouse — entrances, bomb / burn / recorder / push spots ringed.")
             Toggle("Shops before dungeons", isOn: Bindable(options).shopsBeforeDungeons)
             Toggle("Graphical tile chooser", isOn: Bindable(options).graphicalOverworldChooser)
                 .help("Pick overworld marks from a grid of icons (faster to recognize) instead of the text menu. Scroll up on a tile to set its enemies.")
@@ -120,8 +120,8 @@ struct SettingsPanelView: View {
             Toggle("Do door inference", isOn: Bindable(options).doDoorInference)
             // "Book for Helpful Hints" is a seed flag now — it lives in the Flags
             // section (T-092), not here.
-            // Back-burnered until drag-to-paint rooms exist (T-206): hidden, option kept.
-            // Toggle("Left-drag auto-inverts", isOn: Bindable(options).leftDragAutoInverts)
+            Toggle("Left-drag auto-inverts", isOn: Bindable(options).leftDragAutoInverts)
+                .help("Painting maps: if your first drag in a dungeon is a left-drag and you haven't inverted it yet, invert Off-The-Map ↔ Unmarked first, so the drag immediately paints the map on.")
             Toggle("Default to NonDescript", isOn: Bindable(options).defaultToNonDescript)
             Toggle("Large X on unwanted items", isOn: Bindable(options).largeUnwantedX)
                 .help("Mark a 'don't want it' item box with a big X across the whole box (on) or a small X in the corner (off).")
@@ -239,8 +239,8 @@ struct SettingsPanelView: View {
             Toggle("Use detailed app icon", isOn: Bindable(options).useDetailedAppIcon)
                 .help("Swap the dock icon to the original, more detailed design (while the app is open).")
 
-            // Back-burnered until the mouse-magnifier window is built (T-206): hidden, option kept.
-            // Toggle("Mouse magnifier window", isOn: Bindable(options).showMouseMagnifierWindow)
+            Toggle("Mouse magnifier window", isOn: Bindable(options).showMouseMagnifierWindow)
+                .help("Open a separate, resizable window that shows a zoomed-in area around the mouse — useful on a small screen where precise mouse targeting is hard to see.")
             Toggle("Hide timer", isOn: Bindable(options).hideTimer)
             Toggle("Warn when quitting while the timer is running", isOn: Bindable(options).warnOnCloseWhileTimerRunning)
                 .help("With \"Auto-save and quit\" on, ask before quitting while the timer runs. Without it, the save prompt already asks.")
