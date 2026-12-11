@@ -12,6 +12,7 @@
 
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
+| [T-256](./T-256.md) | Popover-crash workaround: dungeon room pickers in a panel instead of NSPopover | frontend-engineer | — | fix/popover-crash-panel | — | docs/reviews/fix-popover-crash-panel/final.md |
 | [T-255](./T-255.md) | Mouse magnifier window | frontend-engineer | — | feat/mouse-magnifier-window | — | docs/reviews/feat-mouse-magnifier-window/final.md |
 | [T-254](./T-254.md) | Overworld hover magnifier ("Show magnifier") | frontend-engineer | — | feat/overworld-magnifier | — | docs/reviews/feat-overworld-magnifier/final.md |
 | [T-253](./T-253.md) | Dungeon invert button + "Left-drag auto-inverts" | frontend-engineer | — | feat/left-drag-auto-invert | — | docs/reviews/feat-left-drag-auto-invert/final.md |
