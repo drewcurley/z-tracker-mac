@@ -4,7 +4,7 @@ All notable changes to **Z-Tracker for macOS**. Newest first. This project follo
 [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurley/z-tracker-mac/releases).
 
-## [Unreleased]
+## [1.2.13] — 2026-12-11
 ### Added
 - **Mouse magnifier window** (Settings ▸ "Mouse magnifier window") — a resizable window showing the
   tracker at 3× around your mouse, for small screens.
