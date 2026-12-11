@@ -6,6 +6,8 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
 
 ## [Unreleased]
 ### Added
+- **Overworld magnifier.** Hovering the overworld shows the surrounding screens magnified, with
+  every cave, bomb, burn, recorder and push spot ringed (Settings ▸ "Show magnifier").
 - **Invert button for dungeon maps.** Under the minimap, it swaps every empty room with off-the-map so
   you can paint the map on with a left-drag. **"Left-drag auto-inverts"** (Settings) does this on your
   first left-drag in a dungeon.
