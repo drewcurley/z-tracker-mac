@@ -12,6 +12,7 @@
 
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
+| [T-258](./T-258.md) | Release scripts — no SIGPIPE-prone pipes under pipefail | devops | — | fix/release-pipefail-grep | — | docs/reviews/fix-release-pipefail-grep/final.md |
 | [T-257](./T-257.md) | Closing the main window — Dock reopens it; resume check and autosave are app-wide | frontend-engineer | — | fix/main-window-reopen | — | docs/reviews/fix-main-window-reopen/final.md |
 | [T-256](./T-256.md) | Popover-crash workaround: dungeon room pickers in a panel instead of NSPopover | frontend-engineer | — | fix/popover-crash-panel | — | docs/reviews/fix-popover-crash-panel/final.md |
 | [T-255](./T-255.md) | Mouse magnifier window | frontend-engineer | — | feat/mouse-magnifier-window | — | docs/reviews/feat-mouse-magnifier-window/final.md |

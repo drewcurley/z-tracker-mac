@@ -66,7 +66,7 @@ if [[ -z "$ALLOW_UNSIGNED" ]]; then
     echo "==> preflight"
     [[ "${ZTRACKER_SIGN_ID:-}" == Developer\ ID\ Application* ]] \
         || die "ZTRACKER_SIGN_ID must be a 'Developer ID Application: …' identity (set ZTRACKER_ALLOW_UNSIGNED=1 for a local test package)."
-    security find-identity -v -p codesigning 2>/dev/null | grep -qF "$ZTRACKER_SIGN_ID" \
+    grep -qF "$ZTRACKER_SIGN_ID" <<< "$(security find-identity -v -p codesigning 2>/dev/null)" \
         || die "signing identity not found in the keychain: $ZTRACKER_SIGN_ID"
     if [[ -n "${ZTRACKER_NOTARY_KEY:-}" ]]; then
         [[ -f "$ZTRACKER_NOTARY_KEY" && -n "${ZTRACKER_NOTARY_KEY_ID:-}" && -n "${ZTRACKER_NOTARY_ISSUER:-}" ]] \
@@ -84,7 +84,7 @@ if [[ -z "$ALLOW_UNSIGNED" ]]; then
             || die "uncommitted changes in the working tree — commit first (or ZTRACKER_ALLOW_DIRTY=1 for testing)."
     fi
     swift package resolve >/dev/null
-    SIGN_UPDATE="$(find .build -type f -name sign_update -path '*/artifacts/*' 2>/dev/null | head -1)"
+    SIGN_UPDATE="$(find .build -type f -name sign_update -path '*/artifacts/*' -print -quit 2>/dev/null)"
     [[ -n "$SIGN_UPDATE" ]] || die "Sparkle's sign_update tool not found under .build (run 'swift build' once)."
     echo "    identity, notary credentials, sign_update, clean tree: OK"
 else
