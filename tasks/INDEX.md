@@ -12,6 +12,7 @@
 
 | ID | Title | Owner | State |
 |----|-------|-------|-------|
+| [T-255](./T-255.md) | Mouse magnifier window | frontend-engineer | — | feat/mouse-magnifier-window | — | docs/reviews/feat-mouse-magnifier-window/final.md |
 | [T-254](./T-254.md) | Overworld hover magnifier ("Show magnifier") | frontend-engineer | — | feat/overworld-magnifier | — | docs/reviews/feat-overworld-magnifier/final.md |
 | [T-253](./T-253.md) | Dungeon invert button + "Left-drag auto-inverts" | frontend-engineer | — | feat/left-drag-auto-invert | — | docs/reviews/feat-left-drag-auto-invert/final.md |
 | [T-252](./T-252.md) | Quest switch: flag and clear marks stranded on screens the new quest doesn't have | frontend-engineer | — | fix/quest-switch-stale-marks | — | docs/reviews/fix-quest-switch-stale-marks/final.md |
