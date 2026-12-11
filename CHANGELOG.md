@@ -8,6 +8,11 @@ Each entry mirrors the notes on its [GitHub Release](https://github.com/drewcurl
 ### Added
 - **Mouse magnifier window** (Settings ▸ "Mouse magnifier window") — a resizable window showing the
   tracker at 3× around your mouse, for small screens.
+- **Overworld magnifier.** Hovering the overworld shows the surrounding screens magnified, with
+  every cave, bomb, burn, recorder and push spot ringed (Settings ▸ "Show magnifier").
+- **Invert button for dungeon maps.** Under the minimap, it swaps every empty room with off-the-map so
+  you can paint the map on with a left-drag. **"Left-drag auto-inverts"** (Settings) does this on your
+  first left-drag in a dungeon.
 - **"Make a note …" voice command.** Say "make a note" (or "take a note") and the rest of what you
   say is added to Notes.
 - **45 startup tips** — the Windows tracker's full tip list (Z-Tracker tips reworded for the Mac app).
